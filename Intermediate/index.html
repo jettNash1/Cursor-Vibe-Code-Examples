@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Gift Shop - Anonymous Christmas Gifts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Snowflakes Background -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎄 Secret Santa Gift Shop</h1>
+            <p class="tagline">Send Joy Anonymously This Christmas</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Step 1: Product Selection -->
+        <section id="product-section" class="section active">
+            <div class="container">
+                <h2 class="section-title">Choose the Perfect Gift</h2>
+                
+                <!-- Category Filters -->
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">All Gifts</button>
+                    <button class="filter-btn" data-filter="under-25">Under $25</button>
+                    <button class="filter-btn" data-filter="25-50">$25 - $50</button>
+                    <button class="filter-btn" data-filter="over-50">Over $50</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Gift Details -->
+        <section id="details-section" class="section">
+            <div class="container">
+                <button class="back-btn" onclick="goToStep('product-section')">← Back to Products</button>
+                <h2 class="section-title">Add Your Personal Touch</h2>
+                
+                <div class="selected-gift-preview" id="selected-gift-preview">
+                    <!-- Selected gift preview will be inserted here -->
+                </div>
+
+                <form id="gift-details-form" class="gift-form">
+                    <!-- Anonymous Message -->
+                    <div class="form-group">
+                        <label for="gift-message">Gift Message (Optional)</label>
+                        <textarea 
+                            id="gift-message" 
+                            name="giftMessage" 
+                            rows="4" 
+                            maxlength="200"
+                            placeholder="Write a warm holiday message... (Max 200 characters)"></textarea>
+                        <span class="char-count">0/200</span>
+                    </div>
+
+                    <!-- Sender Name/Alias -->
+                    <div class="form-group">
+                        <label for="sender-name">From</label>
+                        <input 
+                            type="text" 
+                            id="sender-name" 
+                            name="senderName" 
+                            placeholder="Your Secret Santa name or 'Anonymous'"
+                            value="Anonymous"
+                            required>
+                    </div>
+
+                    <!-- Recipient Details -->
+                    <h3 class="subsection-title">Recipient Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="recipient-name">Recipient Name *</label>
+                        <input 
+                            type="text" 
+                            id="recipient-name" 
+                            name="recipientName" 
+                            placeholder="Enter recipient's full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address-line1">Street Address *</label>
+                        <input 
+                            type="text" 
+                            id="address-line1" 
+                            name="addressLine1" 
+                            placeholder="Street address"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address-line2">Apartment, Suite, etc. (Optional)</label>
+                        <input 
+                            type="text" 
+                            id="address-line2" 
+                            name="addressLine2" 
+                            placeholder="Apt, Suite, Unit, Building, Floor, etc.">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input 
+                                type="text" 
+                                id="city" 
+                                name="city" 
+                                placeholder="City"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input 
+                                type="text" 
+                                id="state" 
+                                name="state" 
+                                placeholder="State"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="zip">ZIP Code *</label>
+                            <input 
+                                type="text" 
+                                id="zip" 
+                                name="zip" 
+                                placeholder="ZIP"
+                                pattern="[0-9]{5}"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Review Order →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Step 3: Order Summary -->
+        <section id="summary-section" class="section">
+            <div class="container">
+                <button class="back-btn" onclick="goToStep('details-section')">← Back to Edit</button>
+                <h2 class="section-title">Order Summary</h2>
+                
+                <div class="summary-container">
+                    <div class="summary-card">
+                        <h3>Selected Gift</h3>
+                        <div id="summary-gift" class="summary-gift">
+                            <!-- Gift details will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Gift Message</h3>
+                        <div id="summary-message" class="summary-message">
+                            <!-- Message will be inserted here -->
+                        </div>
+                        <p class="summary-from">From: <span id="summary-sender"></span></p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Delivery Address</h3>
+                        <div id="summary-address" class="summary-address">
+                            <!-- Address will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="summary-total">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span>FREE</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span id="summary-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" onclick="submitOrder()">
+                        🎁 Place Order
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Confirmation -->
+        <section id="confirmation-section" class="section">
+            <div class="container">
+                <div class="confirmation-container">
+                    <div class="confirmation-icon">🎉</div>
+                    <h2 class="confirmation-title">Order Placed Successfully!</h2>
+                    <p class="confirmation-message">Your anonymous gift is on its way to spread holiday cheer!</p>
+                    
+                    <div class="order-number">
+                        <span class="order-label">Order Number:</span>
+                        <span class="order-value" id="order-number">#000000</span>
+                    </div>
+
+                    <div class="confirmation-details">
+                        <p>📦 Expected Delivery: December 23, 2025</p>
+                        <p>📧 Confirmation email sent to your inbox</p>
+                        <p>🔒 Your identity will remain anonymous</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="resetAndGoHome()">
+                        Send Another Gift
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Secret Santa Gift Shop. Spreading anonymous joy this holiday season! 🎅</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

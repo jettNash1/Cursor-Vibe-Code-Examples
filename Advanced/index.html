@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Gift Shop - Send Anonymous Christmas Gifts</title>
+    <meta name="description" content="Send anonymous Christmas gifts to your loved ones with our festive gift platform. Choose from toys, books, electronics, and more!">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <span class="nav-icon">🎅</span>
+                    <h1 class="nav-title">Secret Santa Shop</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active">Shop</a>
+                    <a href="tracking.html" class="nav-link">Track Order</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                        Cart
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Send Joy Anonymously This Christmas</h2>
+                <p class="hero-subtitle">Choose the perfect gift, add a heartfelt message, and spread holiday cheer—all while staying completely anonymous!</p>
+                <div class="hero-cta">
+                    <a href="#products" class="btn btn-primary btn-large">Start Shopping</a>
+                </div>
+            </div>
+            <div class="hero-decoration">
+                <span class="snowflake">❄</span>
+                <span class="snowflake">❄</span>
+                <span class="snowflake">❄</span>
+                <span class="snowflake">❄</span>
+                <span class="snowflake">❄</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section" id="products">
+        <div class="container">
+            <div class="filters-container">
+                <!-- Search -->
+                <div class="filter-group">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="search-input" 
+                        placeholder="🔍 Search for gifts..."
+                    >
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <label for="category-filter" class="filter-label">Category</label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="toys">🧸 Toys</option>
+                        <option value="books">📚 Books</option>
+                        <option value="electronics">🎧 Electronics</option>
+                        <option value="clothing">👕 Clothing</option>
+                        <option value="home">🏠 Home & Decor</option>
+                        <option value="food">🍫 Food & Treats</option>
+                    </select>
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-group">
+                    <label for="price-range" class="filter-label">
+                        Price Range: <span id="price-display">$0 - $200+</span>
+                    </label>
+                    <div class="price-range-inputs">
+                        <input 
+                            type="number" 
+                            id="min-price" 
+                            class="price-input" 
+                            placeholder="Min"
+                            min="0"
+                            value="0"
+                        >
+                        <span class="price-separator">-</span>
+                        <input 
+                            type="number" 
+                            id="max-price" 
+                            class="price-input" 
+                            placeholder="Max"
+                            min="0"
+                            value="200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Clear Filters -->
+                <div class="filter-group">
+                    <button id="clear-filters" class="btn btn-secondary">Clear Filters</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">Featured Gifts</h2>
+                <p class="products-count" id="products-count">Loading products...</p>
+            </div>
+            
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be loaded here dynamically -->
+                <div class="loading-placeholder">
+                    <div class="spinner"></div>
+                    <p>Loading festive gifts...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <span class="empty-icon">🎁</span>
+                <h3>No gifts found</h3>
+                <p>Try adjusting your filters to see more options</p>
+                <button class="btn btn-primary" onclick="clearAllFilters()">Clear Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Secret Santa Shop?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎭</span>
+                    <h3>100% Anonymous</h3>
+                    <p>Send gifts without revealing your identity. Choose a fun pseudonym or stay completely anonymous.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🚚</span>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick shipping to ensure your gifts arrive on time for the holidays.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💌</span>
+                    <h3>Personal Messages</h3>
+                    <p>Include a heartfelt message with your gift to spread extra cheer.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📦</span>
+                    <h3>Order Tracking</h3>
+                    <p>Track your gift every step of the way with our unique tracking codes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Secret Santa Shop</h4>
+                    <p>Spreading joy and holiday cheer, one anonymous gift at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Shop</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Secret Santa Shop. All rights reserved. Made with ❤️ and festive cheer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
+

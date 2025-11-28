@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Secret Santa Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <span class="nav-icon">🎅</span>
+                    <h1 class="nav-title">Secret Santa Shop</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Shop</a>
+                    <a href="tracking.html" class="nav-link">Track Order</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                        Cart
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 class="page-title">Complete Your Gift 🎁</h1>
+            
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form-container">
+                    <form id="checkout-form">
+                        
+                        <!-- Step 1: Anonymous Sender -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-number">1</span>
+                                <h2>Your Anonymous Identity 🎭</h2>
+                            </div>
+                            <p class="form-section-description">
+                                Choose how you want to identify yourself (or stay completely anonymous!)
+                            </p>
+                            
+                            <div class="form-group">
+                                <label for="sender-type" class="form-label">Sender Type</label>
+                                <select id="sender-type" class="form-input" required>
+                                    <option value="anonymous">Completely Anonymous</option>
+                                    <option value="custom">Custom Pseudonym</option>
+                                    <option value="random">Random Fun Name</option>
+                                </select>
+                            </div>
+
+                            <div id="custom-alias-group" class="form-group" style="display: none;">
+                                <label for="sender-alias" class="form-label">Your Pseudonym</label>
+                                <input 
+                                    type="text" 
+                                    id="sender-alias" 
+                                    class="form-input" 
+                                    placeholder="e.g., Your Secret Admirer"
+                                    maxlength="50"
+                                >
+                                <small class="form-hint">Maximum 50 characters</small>
+                            </div>
+
+                            <div id="random-alias-display" class="random-alias-box" style="display: none;">
+                                <p>Your randomly generated name:</p>
+                                <div class="random-name-display">
+                                    <strong id="random-name"></strong>
+                                    <button type="button" id="regenerate-name" class="btn-icon" title="Generate new name">🔄</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Gift Message -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-number">2</span>
+                                <h2>Your Gift Message 💌</h2>
+                            </div>
+                            <p class="form-section-description">
+                                Add a heartfelt message to your gift (optional, max 200 characters)
+                            </p>
+                            
+                            <div class="form-group">
+                                <label for="gift-message" class="form-label">
+                                    Message
+                                    <span class="char-count">
+                                        <span id="char-count">0</span>/200
+                                    </span>
+                                </label>
+                                <textarea 
+                                    id="gift-message" 
+                                    class="form-textarea" 
+                                    placeholder="Wishing you a Merry Christmas filled with joy and laughter! 🎄"
+                                    maxlength="200"
+                                    rows="4"
+                                ></textarea>
+                            </div>
+
+                            <!-- Message Preview -->
+                            <div class="message-preview">
+                                <div class="preview-label">Preview:</div>
+                                <div class="preview-card">
+                                    <div class="preview-content">
+                                        <p id="preview-message" class="preview-message-text">Your message will appear here...</p>
+                                        <p class="preview-from">— <span id="preview-sender">Anonymous</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Recipient Information -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-number">3</span>
+                                <h2>Recipient Information 📬</h2>
+                            </div>
+                            <p class="form-section-description">
+                                Where should we send this gift? (Don't worry, your identity stays secret!)
+                            </p>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recipient-name" class="form-label required">Full Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="recipient-name" 
+                                        class="form-input" 
+                                        placeholder="John Doe"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="recipient-email" class="form-label">Email (for delivery updates)</label>
+                                    <input 
+                                        type="email" 
+                                        id="recipient-email" 
+                                        class="form-input" 
+                                        placeholder="john@example.com"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="recipient-address" class="form-label required">Street Address</label>
+                                <input 
+                                    type="text" 
+                                    id="recipient-address" 
+                                    class="form-input" 
+                                    placeholder="123 Christmas Lane"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recipient-city" class="form-label required">City</label>
+                                    <input 
+                                        type="text" 
+                                        id="recipient-city" 
+                                        class="form-input" 
+                                        placeholder="North Pole"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="recipient-state" class="form-label required">State</label>
+                                    <input 
+                                        type="text" 
+                                        id="recipient-state" 
+                                        class="form-input" 
+                                        placeholder="AK"
+                                        required
+                                        maxlength="2"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="recipient-zip" class="form-label required">ZIP Code</label>
+                                    <input 
+                                        type="text" 
+                                        id="recipient-zip" 
+                                        class="form-input" 
+                                        placeholder="99705"
+                                        required
+                                        pattern="[0-9]{5}"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Payment -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-number">4</span>
+                                <h2>Payment Information 💳</h2>
+                            </div>
+                            <p class="form-section-description">
+                                Secure payment processing powered by Stripe
+                            </p>
+                            
+                            <!-- Stripe Elements will be inserted here -->
+                            <div id="payment-element" class="payment-element">
+                                <!-- Payment form will be rendered here -->
+                            </div>
+
+                            <div id="payment-errors" class="payment-errors" style="display: none;"></div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" id="submit-btn" class="btn btn-primary btn-large btn-full-width">
+                                <span id="btn-text">Complete Order 🎁</span>
+                                <span id="btn-spinner" class="btn-spinner" style="display: none;"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="order-summary-sidebar">
+                    <div class="summary-card sticky">
+                        <h3 class="summary-title">Order Summary</h3>
+                        
+                        <!-- Order Items -->
+                        <div id="summary-items" class="summary-items">
+                            <!-- Items will be loaded here -->
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <!-- Totals -->
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="summary-shipping">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Tax:</span>
+                            <span id="summary-tax">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-divider"></div>
+                        
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="summary-total">$0.00</span>
+                        </div>
+
+                        <!-- Security Badge -->
+                        <div class="security-badge">
+                            <span class="security-icon">🔒</span>
+                            <div class="security-text">
+                                <strong>Secure Checkout</strong>
+                                <span>Your information is protected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Secret Santa Shop</h4>
+                    <p>Spreading joy and holiday cheer, one anonymous gift at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Shop</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Secret Santa Shop. All rights reserved. Made with ❤️ and festive cheer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="module" src="js/checkout.js"></script>
+</body>
+</html>
+

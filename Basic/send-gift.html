@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send a Gift - Secret Santa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">🎄 Secret Santa</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="send-gift.html" class="btn-nav">Send a Gift</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>🎁 Send an Anonymous Gift</h1>
+                <p>Fill out the form below to send a magical Christmas surprise</p>
+            </div>
+
+            <form id="giftForm" class="gift-form">
+                <div class="form-section">
+                    <h2>🎯 Recipient Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="recipientName">Recipient's Name *</label>
+                        <input type="text" id="recipientName" name="recipientName" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipientEmail">Email</label>
+                            <input type="email" id="recipientEmail" name="recipientEmail" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="recipientPhone">Phone Number</label>
+                            <input type="tel" id="recipientPhone" name="recipientPhone" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Delivery Address *</label>
+                        <input type="text" id="address" name="address" required placeholder="123 Main Street">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" name="state" required placeholder="NY">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code *</label>
+                            <input type="text" id="zip" name="zip" required placeholder="10001">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>🎁 Gift Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="giftType">Gift Type *</label>
+                        <select id="giftType" name="giftType" required>
+                            <option value="">Select a gift type</option>
+                            <option value="flowers">Flowers</option>
+                            <option value="chocolates">Chocolates & Sweets</option>
+                            <option value="wine">Wine & Spirits</option>
+                            <option value="giftbasket">Gift Basket</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="books">Books</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing & Accessories</option>
+                            <option value="custom">Custom Gift</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giftDescription">Gift Description</label>
+                        <textarea id="giftDescription" name="giftDescription" rows="3" placeholder="Describe what you'd like to send..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Budget (USD) *</label>
+                        <select id="budget" name="budget" required>
+                            <option value="">Select your budget</option>
+                            <option value="25-50">$25 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-200">$100 - $200</option>
+                            <option value="200-500">$200 - $500</option>
+                            <option value="500+">$500+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryDate">Preferred Delivery Date *</label>
+                        <input type="date" id="deliveryDate" name="deliveryDate" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>💌 Personal Message</h2>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Anonymous Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write a heartfelt message to include with your gift... (This will appear on a beautiful card)"></textarea>
+                        <span class="char-count"><span id="charCount">0</span>/500 characters</span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="signMessage" name="signMessage">
+                            <span>Include my name on the card (optional - removes anonymity)</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="senderNameGroup" style="display: none;">
+                        <label for="senderName">Your Name</label>
+                        <input type="text" id="senderName" name="senderName" placeholder="Your name">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>📧 Your Contact Information</h2>
+                    <p class="section-note">We need this for order confirmation and tracking. Your identity will remain anonymous to the recipient.</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="yourEmail">Your Email *</label>
+                            <input type="email" id="yourEmail" name="yourEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="yourPhone">Your Phone</label>
+                            <input type="tel" id="yourPhone" name="yourPhone" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="updates" name="updates">
+                            <span>Send me delivery updates</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">Cancel</button>
+                    <button type="submit" class="btn-primary">Send Gift 🎁</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Secret Santa</h4>
+                <p>Spreading joy one anonymous gift at a time</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="send-gift.html">Send a Gift</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: hello@secretsanta.com</p>
+                <p>Phone: 1-800-SANTA-GIFT</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Secret Santa. All rights reserved. 🎄</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

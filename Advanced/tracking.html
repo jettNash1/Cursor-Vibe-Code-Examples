@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - Secret Santa Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <span class="nav-icon">🎅</span>
+                    <h1 class="nav-title">Secret Santa Shop</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Shop</a>
+                    <a href="tracking.html" class="nav-link active">Track Order</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                        Cart
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Tracking Section -->
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-container">
+                <h1 class="page-title">Track Your Gift 📦</h1>
+                <p class="page-subtitle">
+                    Enter your tracking code to see the status of your anonymous gift delivery
+                </p>
+
+                <!-- Tracking Form -->
+                <div class="tracking-form-card">
+                    <form id="tracking-form" class="tracking-form">
+                        <div class="form-group">
+                            <label for="tracking-input" class="form-label">Tracking Code</label>
+                            <div class="tracking-input-group">
+                                <input 
+                                    type="text" 
+                                    id="tracking-input" 
+                                    class="tracking-input" 
+                                    placeholder="Enter your tracking code (e.g., XMAS-ABC12345)"
+                                    required
+                                    pattern="[A-Z0-9-]+"
+                                    autocomplete="off"
+                                >
+                                <button type="submit" class="btn btn-primary">
+                                    Track 🔍
+                                </button>
+                            </div>
+                            <small class="form-hint">
+                                Your tracking code was provided in the order confirmation
+                            </small>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tracking Results -->
+                <div id="tracking-results" class="tracking-results" style="display: none;">
+                    <!-- Results will be loaded here -->
+                </div>
+
+                <!-- Example Tracking Code -->
+                <div class="help-section">
+                    <h3 class="help-title">Need Help?</h3>
+                    <div class="help-cards">
+                        <div class="help-card">
+                            <span class="help-icon">📧</span>
+                            <h4>Check Your Email</h4>
+                            <p>Your tracking code was sent to the email address provided at checkout</p>
+                        </div>
+                        <div class="help-card">
+                            <span class="help-icon">📱</span>
+                            <h4>Save Your Code</h4>
+                            <p>Bookmark the confirmation page or save your tracking code for future reference</p>
+                        </div>
+                        <div class="help-card">
+                            <span class="help-icon">💬</span>
+                            <h4>Contact Support</h4>
+                            <p>Having trouble? Reach out to our support team for assistance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Secret Santa Shop</h4>
+                    <p>Spreading joy and holiday cheer, one anonymous gift at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Shop</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Secret Santa Shop. All rights reserved. Made with ❤️ and festive cheer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/tracking.js"></script>
+</body>
+</html>
+

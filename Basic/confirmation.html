@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - Secret Santa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">🎄 Secret Santa</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="send-gift.html" class="btn-nav">Send a Gift</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="confirmation-page">
+        <div class="confirmation-container">
+            <div class="success-icon">
+                <div class="checkmark">✓</div>
+            </div>
+            
+            <h1>🎉 Your Gift is On Its Way!</h1>
+            <p class="confirmation-message">Thank you for spreading Christmas cheer! Your anonymous gift will be delivered with care.</p>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-item">
+                    <span class="label">Order Number:</span>
+                    <span class="value" id="orderNumber">SS-2025-001234</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Recipient:</span>
+                    <span class="value" id="recipientNameDisplay">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Gift Type:</span>
+                    <span class="value" id="giftTypeDisplay">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Estimated Delivery:</span>
+                    <span class="value" id="deliveryDateDisplay">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Status:</span>
+                    <span class="value status-badge">Processing</span>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3>What Happens Next?</h3>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h4>Order Confirmation</h4>
+                            <p>You'll receive a confirmation email at <strong id="emailDisplay">-</strong></p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h4>Gift Preparation</h4>
+                            <p>We'll carefully select and wrap your gift</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h4>Delivery & Tracking</h4>
+                            <p>You'll receive tracking information once shipped</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="index.html" class="btn-primary">Return Home</a>
+                <a href="send-gift.html" class="btn-secondary">Send Another Gift</a>
+            </div>
+
+            <div class="reminder">
+                <p>💡 <strong>Remember:</strong> Your identity will remain completely anonymous unless you chose to sign your message.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Secret Santa</h4>
+                <p>Spreading joy one anonymous gift at a time</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="send-gift.html">Send a Gift</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: hello@secretsanta.com</p>
+                <p>Phone: 1-800-SANTA-GIFT</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Secret Santa. All rights reserved. 🎄</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
