@@ -1,5 +1,33 @@
 # 🎄 Secret Santa Shop - Anonymous Christmas Gift Platform
 
+Prompt:
+Build me a complete anonymous Christmas gift-sending platform using Supabase for the backend. The site should include:
+Database Architecture:
+•	Products table (id, name, description, price, image_url, category, stock_count)
+•	Orders table (id, recipient_name, recipient_address, gift_message, product_id, sender_alias, status, created_at)
+•	Gift messages table for storing anonymous messages with character limits
+Core Features:
+•	Product catalog with filtering by price range and category (toys, books, electronics, etc.)
+•	Shopping cart functionality with the ability to add multiple items
+•	Anonymous sender system where users can choose a pseudonym or leave it completely anonymous
+•	Gift message composer with a 200-character limit and preview
+•	Recipient information form with address validation
+•	Order confirmation page with a unique tracking code (shareable with recipient)
+•	Order status tracking (pending, shipped, delivered)
+•	Payment system to process standard payment methods
+User Experience:
+•	Responsive design that works on mobile and desktop
+•	Christmas-themed UI with festive colors (reds, greens, golds)
+•	Product image gallery with hover effects
+•	Toast notifications for cart updates and form submissions
+•	Loading states for all async operations
+Backend Integration:
+•	Real-time stock updates using Supabase subscriptions
+•	Secure order submission with error handling
+•	Auto-generated unique order IDs
+•	Basic inventory management (decrement stock on purchase)
+The site should feel polished, handle edge cases gracefully, and provide clear user feedback at every step.
+
 A complete, production-ready e-commerce platform for sending anonymous Christmas gifts with real-time inventory tracking and festive design.
 
 ![Christmas Theme](https://img.shields.io/badge/Theme-Christmas-red?style=for-the-badge)

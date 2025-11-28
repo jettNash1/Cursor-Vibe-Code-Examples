@@ -1,5 +1,18 @@
 # 🎄 Secret Santa Gift Shop
 
+Prompt:
+Build me a site for sending someone a Christmas present anonymously. The site should include:
+•	A selection of at least 6-8 products displayed in a grid, each with an image, name, price, and "Select Gift" button
+•	Product categories or filters (e.g., under $25, $25-$50, over $50)
+•	A gift selection flow where users can choose a product, add a personal anonymous message, and enter recipient details (name and address)
+•	An order form that collects: recipient name, delivery address, optional gift message, and a sender alias (or "Anonymous")
+•	Order summary page showing the selected gift, message preview, and delivery details before final submission
+•	Visual feedback when an order is successfully placed (confirmation message with an order number)
+•	Christmas-themed styling with festive colors and appropriate imagery
+•	Responsive design that works on both desktop and mobile
+The interface should be intuitive and guide users through the gift-sending process step-by-step.
+
+
 An elegant, Christmas-themed website for sending anonymous gifts to loved ones during the holiday season.
 
 ## Features
